@@ -1,0 +1,25 @@
+# Build
+bin/
+obj/
+artifacts/
+publish/
+out/
+TestResults/
+*.binlog
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.rsuser
+*.DotSettings.user
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Python helpers
+__pycache__/

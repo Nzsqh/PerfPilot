@@ -1,0 +1,19 @@
+<Project>
+  <!--
+    Propriétés communes à tous les projets.
+    Pour publier une nouvelle version : modifier <Version> ici, compléter CHANGELOG.md,
+    puis pousser un tag git "vX.Y.Z" (voir docs/RELEASING.md).
+  -->
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <Product>PerfPilot</Product>
+    <Company>PerfPilot contributors</Company>
+    <Authors>PerfPilot contributors</Authors>
+    <Copyright>Copyright © 2026 PerfPilot contributors</Copyright>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- SYSLIB0057 : X509Certificate.CreateFromSignedFile reste la seule API .NET pour lire le signataire Authenticode d'un fichier. -->
+    <NoWarn>$(NoWarn);SYSLIB0057</NoWarn>
+  </PropertyGroup>
+</Project>

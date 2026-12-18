@@ -1,0 +1,72 @@
+<Window x:Class="PerfPilot.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:PerfPilot.App.Services"
+        xmlns:vm="clr-namespace:PerfPilot.App.ViewModels"
+        Title="PerfPilot" Width="1280" Height="800" MinWidth="1000" MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13"
+        Icon="Assets/PerfPilot.ico"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="236" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- ===================== Menu latéral ===================== -->
+        <Border Background="{StaticResource SidebarBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="20,22,20,22">
+                    <Image Source="Assets/logo.png" Width="34" Height="34" RenderOptions.BitmapScalingMode="HighQuality" />
+                    <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="PerfPilot" FontSize="18" FontWeight="SemiBold" />
+                        <TextBlock Text="{l:Tr app.tagline}" FontSize="11" Foreground="{StaticResource MutedBrush}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Bottom" Margin="16,8,16,16">
+                    <Border Style="{StaticResource InfoBox}" Visibility="{Binding IsElevated, Converter={StaticResource InverseBoolToVis}}">
+                        <StackPanel>
+                            <TextBlock Text="{l:Tr admin.standard}" FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" />
+                            <Button Style="{StaticResource LinkButton}" Margin="0,6,0,0" Command="{Binding RestartAsAdminCommand}">
+                                <TextBlock Text="{l:Tr admin.restart}" FontSize="12" TextDecorations="Underline" Foreground="{StaticResource BlueBrush}" />
+                            </Button>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Badge}" Visibility="{Binding IsElevated, Converter={StaticResource BoolToVis}}" Margin="0,0,0,8">
+                        <TextBlock Text="{l:Tr admin.elevated}" FontSize="11" Foreground="{StaticResource GreenBrush}" />
+                    </Border>
+                    <TextBlock FontSize="11" Foreground="{StaticResource MutedBrush}">
+                        <Run Text="v" /><Run Text="{Binding Version, Mode=OneWay}" />
+                        <Run Text=" · " /><Run Text="{l:Tr app.offline}" />
+                    </TextBlock>
+                </StackPanel>
+
+                <ItemsControl ItemsSource="{Binding Items}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type vm:NavItem}">
+                            <RadioButton Style="{StaticResource NavButton}" GroupName="Nav" IsChecked="{Binding IsSelected, Mode=TwoWay}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Icon}" Style="{StaticResource IconText}" Width="28" />
+                                    <TextBlock>
+                                        <TextBlock.Text>
+                                            <MultiBinding Converter="{x:Static l:TranslateConverter.Instance}">
+                                                <Binding Path="TitleKey" />
+                                                <Binding Source="{x:Static l:Loc.Instance}" Path="[app.name]" />
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </StackPanel>
+                            </RadioButton>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </DockPanel>
+        </Border>
+
+        <!-- ===================== Contenu ===================== -->
+        <ContentControl Grid.Column="1" Content="{Binding CurrentPage}" Focusable="False" />
+    </Grid>
+</Window>

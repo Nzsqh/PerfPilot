@@ -1,0 +1,61 @@
+<UserControl x:Class="PerfPilot.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:PerfPilot.App.Services">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,28,32,28" MaxWidth="900" HorizontalAlignment="Left">
+            <TextBlock Style="{StaticResource TitleText}" Text="{l:Tr nav.settings}" />
+            <TextBlock Style="{StaticResource SubtitleText}" Text="{l:Tr settings.subtitle}" Margin="0,4,0,20" />
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionText}" Text="{l:Tr settings.general}" />
+                    <DockPanel Margin="0,6">
+                        <ComboBox DockPanel.Dock="Right" Width="200" ItemsSource="{Binding Languages}" DisplayMemberPath="Value" SelectedValuePath="Key" SelectedValue="{Binding Language}" />
+                        <StackPanel>
+                            <TextBlock Text="{l:Tr settings.language}" />
+                            <TextBlock Text="{l:Tr settings.language.desc}" Style="{StaticResource LabelText}" />
+                        </StackPanel>
+                    </DockPanel>
+                    <DockPanel Margin="0,14,0,6">
+                        <ComboBox DockPanel.Dock="Right" Width="200" ItemsSource="{Binding Intervals}" SelectedItem="{Binding RefreshInterval}" ItemStringFormat="{}{0} ms" />
+                        <StackPanel>
+                            <TextBlock Text="{l:Tr settings.refresh}" />
+                            <TextBlock Text="{l:Tr settings.refresh.desc}" Style="{StaticResource LabelText}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionText}" Text="{l:Tr settings.safety}" />
+                    <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding CreateRestorePoints}" Content="{l:Tr settings.restorePoints}" />
+                    <TextBlock Text="{l:Tr settings.restorePoints.desc}" Style="{StaticResource LabelText}" Margin="50,4,0,0" TextWrapping="Wrap" />
+                    <TextBlock Text="{l:Tr settings.guarantees}" Style="{StaticResource SubtitleText}" Margin="0,16,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionText}" Text="{l:Tr settings.privacy}" />
+                    <TextBlock Text="{l:Tr settings.privacy.desc}" Style="{StaticResource SubtitleText}" Margin="0,0,0,10" />
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Content="{l:Tr settings.openFolder}" Command="{Binding OpenDataFolderCommand}" Margin="0" />
+                        <TextBlock Text="{Binding DataFolder}" Style="{StaticResource LabelText}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionText}" Text="{l:Tr settings.about}" />
+                    <TextBlock Style="{StaticResource ValueText}">
+                        <Run Text="PerfPilot v" /><Run Text="{Binding Version, Mode=OneWay}" />
+                    </TextBlock>
+                    <TextBlock Text="{l:Tr settings.about.desc}" Style="{StaticResource SubtitleText}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

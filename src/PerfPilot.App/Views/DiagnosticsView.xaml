@@ -1,0 +1,109 @@
+<UserControl x:Class="PerfPilot.App.Views.DiagnosticsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:PerfPilot.App.Services">
+    <UserControl.Resources>
+        <DataTemplate x:Key="InfoRowTemplate">
+            <Grid Margin="0,5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding Label}" Style="{StaticResource LabelText}" TextWrapping="Wrap" Margin="0,0,10,0" />
+                <TextBlock Grid.Column="1" Text="{Binding Value}" Style="{StaticResource ValueText}" />
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,28,32,28">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Content="{l:Tr common.refresh}" Command="{Binding RefreshCommand}" VerticalAlignment="Top" Margin="0" />
+                <TextBlock Style="{StaticResource TitleText}" Text="{l:Tr nav.diagnostics}" />
+            </DockPanel>
+            <TextBlock Style="{StaticResource SubtitleText}" Text="{l:Tr diag.subtitle}" Margin="0,4,0,20" />
+            <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource BlueBrush}" Margin="0,0,0,12"
+                       Visibility="{Binding StatusMessage, Converter={StaticResource NullToVis}}" />
+
+            <!-- Recommandations -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionText}" Text="{l:Tr diag.recommendations}" />
+                    <TextBlock Style="{StaticResource SubtitleText}" Text="{l:Tr diag.noRecommendation}" Margin="0"
+                               Visibility="{Binding NoRecommendation, Converter={StaticResource BoolToVis}}" />
+                    <ItemsControl ItemsSource="{Binding Recommendations}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{StaticResource Surface2Brush}" CornerRadius="8" Padding="14,10" Margin="0,0,0,8">
+                                    <DockPanel>
+                                        <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" VerticalAlignment="Center" Margin="12,0,0,0"
+                                                Content="{Binding ActionText}" Visibility="{Binding ActionText, Converter={StaticResource NullToVis}}"
+                                                Command="{Binding DataContext.GoCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                                        <StackPanel>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Border Style="{StaticResource Badge}" Margin="0,0,8,0" Background="{StaticResource BgBrush}">
+                                                    <TextBlock Text="{Binding SeverityText}" FontSize="11">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="Foreground" Value="{StaticResource BlueBrush}" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding Severity}" Value="Warning">
+                                                                        <Setter Property="Foreground" Value="{StaticResource OrangeBrush}" />
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding Severity}" Value="Critical">
+                                                                        <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </Border>
+                                                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                            <TextBlock Text="{Binding Detail}" Style="{StaticResource SubtitleText}" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Margin="0,0,7,0">
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource SectionText}" Text="{l:Tr diag.hardware}" />
+                            <ItemsControl ItemsSource="{Binding Hardware}" ItemTemplate="{StaticResource InfoRowTemplate}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource SectionText}" Text="{l:Tr diag.temps}" />
+                            <ItemsControl ItemsSource="{Binding Temperatures}" ItemTemplate="{StaticResource InfoRowTemplate}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="7,0,0,0">
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource SectionText}" Text="{l:Tr diag.system}" />
+                            <ItemsControl ItemsSource="{Binding SystemRows}" ItemTemplate="{StaticResource InfoRowTemplate}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource SectionText}" Text="{l:Tr diag.storage}" />
+                            <ItemsControl ItemsSource="{Binding Storage}" ItemTemplate="{StaticResource InfoRowTemplate}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

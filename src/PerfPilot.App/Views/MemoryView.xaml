@@ -1,0 +1,77 @@
+<UserControl x:Class="PerfPilot.App.Views.MemoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:PerfPilot.App.Services">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,28,32,28">
+            <TextBlock Style="{StaticResource TitleText}" Text="{l:Tr memory.title}" />
+            <TextBlock Style="{StaticResource SubtitleText}" Text="{l:Tr memory.subtitle}" Margin="0,4,0,20" />
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,10">
+                        <TextBlock Text="{l:Tr memory.used}" Style="{StaticResource LabelText}" />
+                        <TextBlock Text="{Binding UsedPercent, StringFormat={}{0:0} %}" HorizontalAlignment="Right" FontWeight="SemiBold" />
+                    </DockPanel>
+                    <ProgressBar Style="{StaticResource MeterBar}" Value="{Binding UsedPercent, Mode=OneWay}" Height="12" />
+                    <UniformGrid Columns="4" Margin="0,22,0,0">
+                        <StackPanel Margin="0,0,0,16">
+                            <TextBlock Text="{l:Tr memory.total}" Style="{StaticResource LabelText}" />
+                            <TextBlock Text="{Binding Total}" FontSize="20" FontWeight="SemiBold" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,16">
+                            <TextBlock Text="{l:Tr memory.used}" Style="{StaticResource LabelText}" />
+                            <TextBlock Text="{Binding Used}" FontSize="20" FontWeight="SemiBold" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,16">
+                            <TextBlock Text="{l:Tr memory.available}" Style="{StaticResource LabelText}" />
+                            <TextBlock Text="{Binding Available}" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource GreenBrush}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,16">
+                            <TextBlock Text="{l:Tr memory.cached}" Style="{StaticResource LabelText}" />
+                            <TextBlock Text="{Binding Cached}" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource CyanBrush}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{l:Tr memory.standby}" Style="{StaticResource LabelText}" />
+                            <TextBlock Text="{Binding Standby}" FontSize="20" FontWeight="SemiBold" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{l:Tr memory.modified}" Style="{StaticResource LabelText}" />
+                            <TextBlock Text="{Binding Modified}" FontSize="20" FontWeight="SemiBold" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{l:Tr memory.compressed}" Style="{StaticResource LabelText}" />
+                            <TextBlock Text="{Binding Compressed}" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource VioletBrush}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{l:Tr memory.free}" Style="{StaticResource LabelText}" />
+                            <TextBlock Text="{Binding Free}" FontSize="20" FontWeight="SemiBold" />
+                        </StackPanel>
+                    </UniformGrid>
+                    <TextBlock Margin="0,16,0,0" Style="{StaticResource LabelText}">
+                        <Run Text="{l:Tr memory.committed}" /><Run Text=" : " /><Run Text="{Binding Committed, Mode=OneWay}" />
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionText}" Text="{l:Tr memory.explain.title}" />
+                    <TextBlock Style="{StaticResource SubtitleText}" Text="{l:Tr memory.explain.cache}" Margin="0,0,0,10" />
+                    <TextBlock Style="{StaticResource SubtitleText}" Text="{l:Tr memory.pros}" Margin="0,0,0,6" />
+                    <TextBlock Style="{StaticResource SubtitleText}" Text="{l:Tr memory.cons}" Margin="0,0,0,14" />
+                    <Border Style="{StaticResource InfoBox}">
+                        <TextBlock Text="{Binding RelevanceText}" TextWrapping="Wrap" />
+                    </Border>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Style="{StaticResource SecondaryButton}" Command="{Binding PurgeCommand}" Content="{l:Tr memory.purge.button}" />
+                        <TextBlock Text="{l:Tr memory.purge.needAdmin}" Style="{StaticResource LabelText}" VerticalAlignment="Center"
+                                   Visibility="{Binding IsElevated, Converter={StaticResource InverseBoolToVis}}" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding PurgeResult}" Foreground="{StaticResource GreenBrush}" Margin="0,10,0,0" TextWrapping="Wrap"
+                               Visibility="{Binding PurgeResult, Converter={StaticResource NullToVis}}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
