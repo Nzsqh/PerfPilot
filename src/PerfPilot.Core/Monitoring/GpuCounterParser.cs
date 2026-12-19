@@ -3,12 +3,10 @@ using System.Text.RegularExpressions;
 
 namespace PerfPilot.Core.Monitoring;
 
-/// <summary>
-/// Interprète les instances du compteur "\GPU Engine(*)\Utilization Percentage".
-/// Exemple d'instance : "pid_1234_luid_0x00000000_0x0000C1F2_phys_0_eng_0_engtype_3D".
-/// Comme le Gestionnaire des tâches, l'utilisation globale est celle du moteur
-/// (type de moteur) le plus sollicité.
-/// </summary>
+// Interprète les instances du compteur "\GPU Engine(*)\Utilization Percentage".
+// Exemple d'instance : "pid_1234_luid_0x00000000_0x0000C1F2_phys_0_eng_0_engtype_3D".
+// Comme le Gestionnaire des tâches, l'utilisation globale est celle du moteur
+// (type de moteur) le plus sollicité.
 public static partial class GpuCounterParser
 {
     [GeneratedRegex(@"pid_(?<pid>\d+)_.*engtype_(?<type>[A-Za-z0-9 ]+)$", RegexOptions.CultureInvariant)]
@@ -29,7 +27,7 @@ public static partial class GpuCounterParser
         return true;
     }
 
-    /// <summary>Utilisation globale du GPU (0-100).</summary>
+    // Utilisation globale du GPU (0-100).
     public static double ComputeTotal(IEnumerable<(string Instance, double Value)> samples)
     {
         var byEngine = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
@@ -46,7 +44,7 @@ public static partial class GpuCounterParser
         return byEngine.Count == 0 ? 0 : Math.Clamp(byEngine.Values.Max(), 0, 100);
     }
 
-    /// <summary>Utilisation GPU par processus (moteur le plus sollicité de chaque processus).</summary>
+    // Utilisation GPU par processus (moteur le plus sollicité de chaque processus).
     public static Dictionary<int, double> ComputePerProcess(IEnumerable<(string Instance, double Value)> samples)
     {
         var perPidEngine = new Dictionary<(int, string), double>();

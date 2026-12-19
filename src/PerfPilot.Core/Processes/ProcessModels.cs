@@ -26,13 +26,12 @@ public enum SignatureStatus
     Invalid,
 }
 
-/// <summary>Faits vérifiables sur un processus, utilisés pour la classification.</summary>
 public sealed record ProcessFacts
 {
     public required int Pid { get; init; }
     public required string Name { get; init; }
 
-    /// <summary>Chemin complet de l'exécutable, null si inaccessible (processus protégé).</summary>
+    // Chemin complet de l'exécutable, null si inaccessible (processus protégé).
     public string? Path { get; init; }
 
     public string? Publisher { get; init; }
@@ -43,14 +42,12 @@ public sealed record ProcessFacts
     public bool IsCurrentProcess { get; init; }
     public int ParentPid { get; init; }
 
-    /// <summary>Services Windows hébergés par ce processus.</summary>
     public IReadOnlyList<string> HostedServices { get; init; } = [];
 
-    /// <summary>Vrai si un processus protégé (jeu, anti-triche...) a ce processus pour parent.</summary>
+    // Vrai si un processus protégé (jeu, anti-triche...) a ce processus pour parent.
     public bool IsParentOfProtected { get; init; }
 }
 
-/// <summary>Résultat de la classification d'un processus.</summary>
 public sealed record ProcessAssessment(
     ProcessCategory Category,
     bool IsProtected,

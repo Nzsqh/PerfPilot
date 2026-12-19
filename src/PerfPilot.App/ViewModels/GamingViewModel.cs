@@ -53,7 +53,6 @@ public sealed partial class GameProfileViewModel : ObservableObject
             .ToList();
 }
 
-/// <summary>Mode Gaming : activation en un clic, profils par jeu, restauration automatique.</summary>
 public sealed partial class GamingViewModel : ViewModelBase
 {
     private readonly DispatcherTimer _watcher;

@@ -11,7 +11,6 @@ public sealed record InfoRow(string Label, string Value);
 
 public sealed record RecommendationRow(string Title, string Detail, string SeverityText, RecommendationSeverity Severity, RecommendationTarget Target, string? ActionText);
 
-/// <summary>Diagnostic système complet + recommandations justifiées.</summary>
 public sealed partial class DiagnosticsViewModel : ViewModelBase
 {
     private readonly Action<string> _navigate;

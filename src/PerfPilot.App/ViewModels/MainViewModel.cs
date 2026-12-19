@@ -92,7 +92,7 @@ public sealed partial class MainViewModel : ObservableObject
         CurrentPage.Activate();
     }
 
-    /// <summary>Met en pause les mesures quand la fenêtre est réduite (consommation minimale).</summary>
+    // Met en pause les mesures quand la fenêtre est réduite (consommation minimale).
     public void SetWindowVisible(bool visible)
     {
         if (visible)

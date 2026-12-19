@@ -22,7 +22,6 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     [ObservableProperty] private CleanupScanResult? _scan;
 }
 
-/// <summary>Nettoyage : analyse (espace récupérable) puis suppression (espace réellement libéré).</summary>
 public sealed partial class CleanerViewModel : ViewModelBase
 {
     public CleanerViewModel(AppServices services)

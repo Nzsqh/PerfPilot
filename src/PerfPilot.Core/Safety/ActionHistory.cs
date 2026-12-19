@@ -10,9 +10,7 @@ public sealed record HistoryEntry(
     bool Success,
     Guid? UndoId = null);
 
-/// <summary>
-/// Historique local des actions (une ligne JSON par action). Rien n'est envoyé hors du PC.
-/// </summary>
+// Historique local des actions (une ligne JSON par action). Rien n'est envoyé hors du PC.
 public sealed class ActionHistory
 {
     private readonly string _path;

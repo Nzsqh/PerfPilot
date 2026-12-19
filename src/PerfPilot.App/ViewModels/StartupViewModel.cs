@@ -19,7 +19,6 @@ public sealed partial class StartupItemViewModel : ObservableObject
     [ObservableProperty] private bool _locked;
 }
 
-/// <summary>Programmes au démarrage : liste, impact mesuré, activation/désactivation réversible.</summary>
 public sealed partial class StartupViewModel : ViewModelBase
 {
     public StartupViewModel(AppServices services)

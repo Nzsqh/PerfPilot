@@ -4,10 +4,8 @@ using PerfPilot.Core.Safety;
 
 namespace PerfPilot.Core.Gaming;
 
-/// <summary>
-/// Réglages utilisateur Windows modifiés par l'application. Uniquement des valeurs
-/// documentées, dans HKEY_CURRENT_USER, toutes sauvegardées et réversibles.
-/// </summary>
+// Réglages utilisateur Windows modifiés par l'application. Uniquement des valeurs
+// documentées, dans HKEY_CURRENT_USER, toutes sauvegardées et réversibles.
 public static class WindowsSettings
 {
     private const string PushNotificationsKey = @"Software\Microsoft\Windows\CurrentVersion\PushNotifications";
@@ -19,7 +17,7 @@ public static class WindowsSettings
         return key?.GetValue("ToastEnabled") is not int v || v != 0;
     }
 
-    /// <summary>Active/désactive les notifications (bannières). Retourne la sauvegarde de l'état précédent.</summary>
+    // Active/désactive les notifications (bannières). Retourne la sauvegarde de l'état précédent.
     public static Dictionary<string, string?> SetToastsEnabled(bool enabled)
     {
         var backup = RegistryBackup.Capture(RegistryHive.CurrentUser, PushNotificationsKey, "ToastEnabled");
@@ -29,7 +27,7 @@ public static class WindowsSettings
         return backup;
     }
 
-    /// <summary>Active le Mode Jeu natif de Windows. Retourne la sauvegarde de l'état précédent.</summary>
+    // Active le Mode Jeu natif de Windows. Retourne la sauvegarde de l'état précédent.
     public static Dictionary<string, string?> EnableWindowsGameMode()
     {
         var backup = RegistryBackup.Capture(RegistryHive.CurrentUser, GameBarKey, "AutoGameModeEnabled");

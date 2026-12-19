@@ -7,10 +7,8 @@ namespace PerfPilot.Core.Gaming;
 
 public sealed record PowerPlan(Guid Id, string Name);
 
-/// <summary>
-/// Modes d'alimentation Windows (API powrprof). Seuls les modes existant réellement
-/// sur le PC sont proposés ; aucun mode caché n'est créé ou débloqué.
-/// </summary>
+// Modes d'alimentation Windows (API powrprof). Seuls les modes existant réellement
+// sur le PC sont proposés ; aucun mode caché n'est créé ou débloqué.
 public sealed class PowerPlanService : IUndoHandler
 {
     public const string KindName = "power-plan";
@@ -66,7 +64,7 @@ public sealed class PowerPlanService : IUndoHandler
         return NativeMethods.PowerSetActiveScheme(IntPtr.Zero, ref copy) == 0;
     }
 
-    /// <summary>Meilleur mode "performance" disponible : Performances optimales, sinon Performances élevées.</summary>
+    // Meilleur mode "performance" disponible : Performances optimales, sinon Performances élevées.
     public Guid? GetBestPerformancePlan()
     {
         var plans = GetPlans();

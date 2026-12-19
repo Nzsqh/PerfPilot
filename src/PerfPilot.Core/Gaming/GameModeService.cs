@@ -9,7 +9,7 @@ namespace PerfPilot.Core.Gaming;
 
 public sealed record SuspendedProcess(int Pid, string Name, DateTime? StartTime);
 
-/// <summary>État d'une session de Mode Gaming, enregistré sur disque pour pouvoir tout restaurer même après un plantage.</summary>
+// État d'une session de Mode Gaming, enregistré sur disque pour pouvoir tout restaurer même après un plantage.
 public sealed class GameSession
 {
     public DateTime StartedAt { get; set; } = DateTime.Now;
@@ -27,11 +27,9 @@ public sealed class GameSession
 
 public sealed record DetectedGame(int Pid, string Name, string Path, DateTime? StartTime);
 
-/// <summary>
-/// Mode Gaming : applique un profil (mode d'alimentation, notifications, mise en pause
-/// d'applications choisies par l'utilisateur) puis restaure TOUT à la fin de la partie.
-/// Les processus protégés (système, pilotes, anti-triche, launchers...) ne sont jamais touchés.
-/// </summary>
+// Mode Gaming : applique un profil (mode d'alimentation, notifications, mise en pause
+// d'applications choisies par l'utilisateur) puis restaure TOUT à la fin de la partie.
+// Les processus protégés (système, pilotes, anti-triche, launchers...) ne sont jamais touchés.
 public sealed class GameModeService
 {
     private readonly PowerPlanService _power;
@@ -57,7 +55,7 @@ public sealed class GameModeService
 
     public GameSession? Session => _session;
 
-    /// <summary>Repère les jeux en cours d'exécution (dossiers de jeux connus ou profils de l'utilisateur).</summary>
+    // Repère les jeux en cours d'exécution (dossiers de jeux connus ou profils de l'utilisateur).
     public IReadOnlyList<DetectedGame> DetectRunningGames()
     {
         var games = new List<DetectedGame>();
@@ -175,7 +173,7 @@ public sealed class GameModeService
         return log;
     }
 
-    /// <summary>Restaure tous les paramètres modifiés par la session en cours (ou interrompue).</summary>
+    // Restaure tous les paramètres modifiés par la session en cours (ou interrompue).
     public IReadOnlyList<string> Deactivate()
     {
         var session = _session;
@@ -225,7 +223,7 @@ public sealed class GameModeService
         return log;
     }
 
-    /// <summary>Vrai si le jeu suivi par la session s'est terminé.</summary>
+    // Vrai si le jeu suivi par la session s'est terminé.
     public bool HasTrackedGameExited()
     {
         if (_session?.GamePid is not int pid)

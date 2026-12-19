@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace PerfPilot.Core.Common;
 
-/// <summary>Lecture/écriture atomique de fichiers JSON.</summary>
+// Lecture/écriture atomique de fichiers JSON.
 public static class JsonFile
 {
     public static readonly JsonSerializerOptions Options = new()

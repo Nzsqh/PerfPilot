@@ -1,14 +1,12 @@
 namespace PerfPilot.Core.Common;
 
-/// <summary>
-/// Emplacements des données locales de l'application. Tout reste sur le PC de l'utilisateur :
-/// aucune donnée n'est envoyée sur Internet.
-/// </summary>
+// Emplacements des données locales de l'application. Tout reste sur le PC de l'utilisateur :
+// aucune donnée n'est envoyée sur Internet.
 public static class AppPaths
 {
     private static string? _overrideRoot;
 
-    /// <summary>Permet aux tests (ou à la version portable) d'utiliser un autre dossier.</summary>
+    // Permet aux tests (ou à la version portable) d'utiliser un autre dossier.
     public static void OverrideRoot(string? root) => _overrideRoot = root;
 
     public static string DataRoot

@@ -13,11 +13,9 @@ public enum RestorePointResult
     Failed,
 }
 
-/// <summary>
-/// Création d'un point de restauration Windows avant les modifications système sensibles.
-/// Windows limite par défaut la création à un point toutes les 24 h : dans ce cas,
-/// le résultat l'indique honnêtement au lieu de prétendre qu'un point a été créé.
-/// </summary>
+// Création d'un point de restauration Windows avant les modifications système sensibles.
+// Windows limite par défaut la création à un point toutes les 24 h : dans ce cas,
+// le résultat l'indique honnêtement au lieu de prétendre qu'un point a été créé.
 public sealed class RestorePointService
 {
     private const int ModifySettings = 12;

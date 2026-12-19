@@ -1,10 +1,8 @@
 namespace PerfPilot.Core.Cleaning;
 
-/// <summary>
-/// Liste des emplacements nettoyables. Chaque entrée ne contient que des fichiers
-/// régénérables ou sans utilité pour le fonctionnement du PC. Les données de navigation
-/// (historique, cookies, mots de passe) ne sont JAMAIS touchées : seul le cache l'est.
-/// </summary>
+// Liste des emplacements nettoyables. Chaque entrée ne contient que des fichiers
+// régénérables ou sans utilité pour le fonctionnement du PC. Les données de navigation
+// (historique, cookies, mots de passe) ne sont JAMAIS touchées : seul le cache l'est.
 public static class CleanupCatalog
 {
     private static string Local => Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);

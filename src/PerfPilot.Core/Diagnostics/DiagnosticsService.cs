@@ -10,10 +10,8 @@ using PerfPilot.Core.Native;
 
 namespace PerfPilot.Core.Diagnostics;
 
-/// <summary>
-/// Collecte les informations matérielles et logicielles (WMI, registre, API natives).
-/// Toutes les lectures sont tolérantes : une information inaccessible est simplement absente.
-/// </summary>
+// Collecte les informations matérielles et logicielles (WMI, registre, API natives).
+// Toutes les lectures sont tolérantes : une information inaccessible est simplement absente.
 public sealed class DiagnosticsService
 {
     private readonly PowerPlanService _power;
@@ -115,7 +113,7 @@ public sealed class DiagnosticsService
         return list;
     }
 
-    /// <summary>AdapterRAM (WMI) plafonne à 4 Go ; la valeur exacte est dans la clé du pilote.</summary>
+    // AdapterRAM (WMI) plafonne à 4 Go ; la valeur exacte est dans la clé du pilote.
     private static Dictionary<string, long> ReadVramFromRegistry()
     {
         var result = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
@@ -327,7 +325,7 @@ public sealed class DiagnosticsService
         return (NormalizeProductName(product, build), $"{display} (build {build}.{ubr})".Trim(), build);
     }
 
-    /// <summary>Windows 11 indique encore "Windows 10" dans ProductName : on corrige selon le numéro de build.</summary>
+    // Windows 11 indique encore "Windows 10" dans ProductName : on corrige selon le numéro de build.
     public static string NormalizeProductName(string productName, int build) =>
         build >= 22000 ? productName.Replace("Windows 10", "Windows 11", StringComparison.OrdinalIgnoreCase) : productName;
 

@@ -2,10 +2,8 @@ using Microsoft.Win32;
 
 namespace PerfPilot.Core.Safety;
 
-/// <summary>
-/// Sauvegarde et restauration exacte d'une valeur de registre (existence, type et contenu).
-/// Utilisé pour toutes les modifications de registre afin qu'elles soient réversibles.
-/// </summary>
+// Sauvegarde et restauration exacte d'une valeur de registre (existence, type et contenu).
+// Utilisé pour toutes les modifications de registre afin qu'elles soient réversibles.
 public sealed class RegistryBackup : IUndoHandler
 {
     public const string KindName = "registry-value";

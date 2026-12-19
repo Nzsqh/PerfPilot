@@ -25,7 +25,7 @@ public sealed partial class ActionItemViewModel : ObservableObject
     public bool IsReversible => Action.IsReversible;
 }
 
-/// <summary>« Optimiser mon PC » : analyse → résumé → confirmation → application → mesures avant/après.</summary>
+// « Optimiser mon PC » : analyse → résumé → confirmation → application → mesures avant/après.
 public sealed partial class OptimizeViewModel : ViewModelBase
 {
     private readonly Action<string> _navigate;

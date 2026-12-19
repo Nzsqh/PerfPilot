@@ -20,14 +20,14 @@ public sealed record StartupEntry
     public string? ExecutablePath { get; init; }
     public string? Publisher { get; init; }
 
-    /// <summary>Retard mesuré par Windows au démarrage (journal Diagnostics-Performance), si disponible.</summary>
+    // Retard mesuré par Windows au démarrage (journal Diagnostics-Performance), si disponible.
     public TimeSpan? MeasuredDelay { get; init; }
 
     public bool RequiresAdmin => Source is StartupSource.RegistryLocalMachine or StartupSource.RegistryLocalMachine32 or StartupSource.StartupFolderCommon;
 
-    /// <summary>Nom de la valeur dans la clé StartupApproved (nom de la valeur Run ou nom du fichier raccourci).</summary>
+    // Nom de la valeur dans la clé StartupApproved (nom de la valeur Run ou nom du fichier raccourci).
     public required string ApprovedValueName { get; init; }
 }
 
-/// <summary>Emplacement Windows "StartupApproved" utilisé par le Gestionnaire des tâches.</summary>
+// Emplacement Windows "StartupApproved" utilisé par le Gestionnaire des tâches.
 public sealed record ApprovedLocation(RegistryHive Hive, string KeyPath);

@@ -4,11 +4,9 @@ using System.Security.Cryptography.X509Certificates;
 
 namespace PerfPilot.Core.Processes;
 
-/// <summary>
-/// Vérifie la signature Authenticode d'un fichier (signature intégrée OU via un catalogue
-/// Windows, comme pour la plupart des fichiers système) et extrait le nom du signataire.
-/// Aucune vérification de révocation en ligne : l'application fonctionne hors connexion.
-/// </summary>
+// Vérifie la signature Authenticode d'un fichier (signature intégrée OU via un catalogue
+// Windows, comme pour la plupart des fichiers système) et extrait le nom du signataire.
+// Aucune vérification de révocation en ligne : l'application fonctionne hors connexion.
 public sealed class SignatureVerifier
 {
     private readonly ConcurrentDictionary<(string Path, DateTime Stamp), (SignatureStatus, string?)> _cache = new();
@@ -81,7 +79,7 @@ public sealed class SignatureVerifier
         return null;
     }
 
-    // ------------------------------------------------------------------ WinVerifyTrust
+    // WinVerifyTrust
 
     private static readonly Guid WintrustActionGenericVerifyV2 = new("00AAC56B-CD44-11d0-8CC2-00C04FC295EE");
 
@@ -197,7 +195,7 @@ public sealed class SignatureVerifier
         return result;
     }
 
-    // ------------------------------------------------------------------ Catalogues Windows
+    // Catalogues Windows
 
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
     private struct CATALOG_INFO

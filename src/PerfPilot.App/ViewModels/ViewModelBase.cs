@@ -3,7 +3,7 @@ using PerfPilot.App.Services;
 
 namespace PerfPilot.App.ViewModels;
 
-/// <summary>Base des pages : chaque page est "activée" quand elle est affichée, pour ne rien calculer en arrière-plan inutilement.</summary>
+// Base des pages : chaque page est "activée" quand elle est affichée, pour ne rien calculer en arrière-plan inutilement.
 public abstract partial class ViewModelBase : ObservableObject
 {
     protected ViewModelBase(AppServices services)
@@ -50,7 +50,6 @@ public abstract partial class ViewModelBase : ObservableObject
     {
     }
 
-    /// <summary>Exécute un travail lourd hors du thread de l'interface.</summary>
     protected async Task RunBusyAsync(Func<Task> work)
     {
         if (IsBusy)

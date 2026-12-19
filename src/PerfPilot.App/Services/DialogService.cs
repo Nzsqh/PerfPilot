@@ -3,10 +3,9 @@ using PerfPilot.App.Views;
 
 namespace PerfPilot.App.Services;
 
-/// <summary>Boîtes de dialogue au thème de l'application.</summary>
 public sealed class DialogService
 {
-    /// <summary>Demande une confirmation. "details" : liste des modifications qui seront appliquées.</summary>
+    // Demande une confirmation. "details" : liste des modifications qui seront appliquées.
     public bool Confirm(string title, string message, IEnumerable<string>? details = null, bool danger = false)
     {
         var dialog = new ConfirmDialog(title, message, details?.ToList() ?? [], danger, showCancel: true)

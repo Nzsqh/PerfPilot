@@ -16,11 +16,9 @@ public sealed record ProcessEntry(
     PerformanceImpact Impact,
     DateTime? StartTime);
 
-/// <summary>
-/// Collecte les processus en cours avec leur consommation (CPU, RAM, GPU, disque),
-/// leur éditeur, leur signature et leur classification. Les informations statiques
-/// (chemin, signature, éditeur) sont mises en cache par PID pour limiter le coût.
-/// </summary>
+// Collecte les processus en cours avec leur consommation (CPU, RAM, GPU, disque),
+// leur éditeur, leur signature et leur classification. Les informations statiques
+// (chemin, signature, éditeur) sont mises en cache par PID pour limiter le coût.
 public sealed class ProcessMonitor
 {
     private readonly ProcessClassifier _classifier;
@@ -226,7 +224,7 @@ public sealed class ProcessMonitor
         return (cpu, io, privateBytes);
     }
 
-    /// <summary>Liste des services Windows par PID (rafraîchie toutes les 30 s via WMI).</summary>
+    // Liste des services Windows par PID (rafraîchie toutes les 30 s via WMI).
     private void RefreshServicesIfNeeded()
     {
         if (DateTime.UtcNow - _servicesRefreshedAt < TimeSpan.FromSeconds(30))

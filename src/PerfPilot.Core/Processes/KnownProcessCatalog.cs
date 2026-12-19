@@ -1,18 +1,16 @@
 namespace PerfPilot.Core.Processes;
 
-/// <summary>
-/// Connaissances de référence. Un nom seul ne suffit jamais : chaque règle est confirmée
-/// par l'éditeur signataire et/ou l'emplacement du fichier (voir ProcessClassifier).
-/// </summary>
+// Connaissances de référence. Un nom seul ne suffit jamais : chaque règle est confirmée
+// par l'éditeur signataire et/ou l'emplacement du fichier (voir ProcessClassifier).
 public static class KnownProcessCatalog
 {
-    /// <summary>Processus noyau sans fichier image accessible (PID 0, 4, etc.).</summary>
+    // Processus noyau sans fichier image accessible (PID 0, 4, etc.).
     public static readonly HashSet<string> KernelPseudoProcesses = new(StringComparer.OrdinalIgnoreCase)
     {
         "Idle", "System", "Registry", "Memory Compression", "Secure System", "vmmem", "vmmemWSL",
     };
 
-    /// <summary>Noms des composants essentiels de Windows (attendus dans le dossier système, signés Microsoft).</summary>
+    // Noms des composants essentiels de Windows (attendus dans le dossier système, signés Microsoft).
     public static readonly HashSet<string> WindowsCoreNames = new(StringComparer.OrdinalIgnoreCase)
     {
         "smss", "csrss", "wininit", "winlogon", "services", "lsass", "lsaiso", "svchost", "dwm", "explorer",
@@ -23,7 +21,7 @@ public static class KnownProcessCatalog
         "ApplicationFrameHost", "SystemSettings", "LockApp", "backgroundTaskHost", "CompPkgSrv", "Widgets",
     };
 
-    /// <summary>Éditeurs de pilotes et composants matériels critiques (protégés par défaut).</summary>
+    // Éditeurs de pilotes et composants matériels critiques (protégés par défaut).
     public static readonly string[] CriticalHardwareVendors =
     [
         "NVIDIA", "Advanced Micro Devices", "AMD ", "Intel", "Realtek", "Dolby", "Waves Audio", "Conexant",
@@ -31,14 +29,14 @@ public static class KnownProcessCatalog
         "ELAN Microelectronics", "Broadcom", "Marvell", "Nahimic", "A-Volute",
     ];
 
-    /// <summary>Logiciels de périphériques (non critiques : les fermer désactive seulement leurs fonctions).</summary>
+    // Logiciels de périphériques (non critiques : les fermer désactive seulement leurs fonctions).
     public static readonly string[] PeripheralVendors =
     [
         "Logitech", "Razer", "Corsair", "SteelSeries", "HyperX", "ASUSTeK", "Micro-Star", "MSI", "GIGA-BYTE",
         "Elgato", "Wooting", "Glorious", "Roccat", "Turtle Beach", "NZXT", "Lian Li", "Cooler Master",
     ];
 
-    /// <summary>Éditeurs d'antivirus / sécurité (toujours protégés).</summary>
+    // Éditeurs d'antivirus / sécurité (toujours protégés).
     public static readonly string[] SecurityVendors =
     [
         "AVAST", "AVG Technologies", "ESET", "Kaspersky", "Bitdefender", "Gen Digital", "NortonLifeLock",
@@ -46,7 +44,7 @@ public static class KnownProcessCatalog
         "Panda Security", "G DATA", "Emsisoft", "Webroot", "CrowdStrike", "SentinelOne", "Check Point",
     ];
 
-    /// <summary>Anti-triche : nom attendu + éditeur attendu.</summary>
+    // Anti-triche : nom attendu + éditeur attendu.
     public static readonly (string Name, string Vendor)[] AntiCheat =
     [
         ("vgc", "Riot Games"), ("vgtray", "Riot Games"), ("vgm", "Riot Games"),
@@ -59,7 +57,7 @@ public static class KnownProcessCatalog
         ("GameGuard", "INCA Internet"), ("xigncode", "Wellbia"), ("nProtect", "INCA Internet"),
     ];
 
-    /// <summary>Launchers de jeux : nom attendu + éditeur attendu.</summary>
+    // Launchers de jeux : nom attendu + éditeur attendu.
     public static readonly (string Name, string Vendor)[] GameLaunchers =
     [
         ("steam", "Valve"), ("steamwebhelper", "Valve"), ("steamservice", "Valve"), ("GameOverlayUI", "Valve"),
@@ -74,7 +72,7 @@ public static class KnownProcessCatalog
         ("Overwolf", "Overwolf"),
     ];
 
-    /// <summary>Fragments de chemin typiques des dossiers d'installation de jeux.</summary>
+    // Fragments de chemin typiques des dossiers d'installation de jeux.
     public static readonly string[] GameInstallPathMarkers =
     [
         @"\steamapps\common\", @"\Epic Games\", @"\Riot Games\", @"\XboxGames\", @"\GOG Galaxy\Games\",
@@ -82,17 +80,15 @@ public static class KnownProcessCatalog
         @"\Battle.net\", @"\Blizzard Entertainment\", @"\Rockstar Games\",
     ];
 
-    /// <summary>Exécutables d'installation de jeux qui ne sont pas des jeux (évite les faux positifs).</summary>
+    // Exécutables d'installation de jeux qui ne sont pas des jeux (évite les faux positifs).
     public static readonly HashSet<string> NotGamesInGameFolders = new(StringComparer.OrdinalIgnoreCase)
     {
         "UnityCrashHandler64", "UnityCrashHandler32", "CrashReportClient", "CrashReporter", "UE4PrereqSetup_x64",
         "vc_redist.x64", "dxsetup", "EasyAntiCheat_Setup", "Launcher", "RiotClientServices",
     };
 
-    /// <summary>
-    /// Processus facultatifs connus : utilitaires d'arrière-plan qu'on peut fermer sans risque
-    /// (mises à jour automatiques, assistants...). Nom + éditeur attendus.
-    /// </summary>
+    // Processus facultatifs connus : utilitaires d'arrière-plan qu'on peut fermer sans risque
+    // (mises à jour automatiques, assistants...). Nom + éditeur attendus.
     public static readonly (string Name, string Vendor, string UsefulnessKey)[] KnownOptional =
     [
         ("AdobeARM", "Adobe", "use.updater"), ("AdobeUpdateService", "Adobe", "use.updater"),

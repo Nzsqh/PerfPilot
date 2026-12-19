@@ -14,7 +14,6 @@ public partial class MainWindow : Window
         StateChanged += (_, _) => (DataContext as MainViewModel)?.SetWindowVisible(WindowState != WindowState.Minimized);
     }
 
-    /// <summary>Barre de titre sombre (Windows 10 20H1+ et Windows 11).</summary>
     private void EnableDarkTitleBar()
     {
         var hwnd = new WindowInteropHelper(this).Handle;

@@ -1,11 +1,9 @@
 namespace PerfPilot.Core.Processes;
 
-/// <summary>
-/// Classe les processus et décide s'ils peuvent être arrêtés.
-/// Principe : un nom ne suffit JAMAIS. Les décisions s'appuient sur le chemin de l'exécutable,
-/// la signature numérique (signataire vérifié), l'éditeur, la session et les dépendances
-/// (services hébergés, processus enfants protégés). En cas de doute, on protège.
-/// </summary>
+// Classe les processus et décide s'ils peuvent être arrêtés.
+// Principe : un nom ne suffit JAMAIS. Les décisions s'appuient sur le chemin de l'exécutable,
+// la signature numérique (signataire vérifié), l'éditeur, la session et les dépendances
+// (services hébergés, processus enfants protégés). En cas de doute, on protège.
 public sealed class ProcessClassifier
 {
     private readonly string _windowsDir;
@@ -149,7 +147,6 @@ public sealed class ProcessClassifier
         return KnownProcessCatalog.GameInstallPathMarkers.Any(m => f.Path.Contains(m, StringComparison.OrdinalIgnoreCase));
     }
 
-    /// <summary>Estime l'impact sur les performances à partir des mesures réelles.</summary>
     public static PerformanceImpact EstimateImpact(double cpuPercent, long privateBytes, double gpuPercent, double diskBytesPerSecond, long totalRam)
     {
         var ramRatio = totalRam > 0 ? (double)privateBytes / totalRam : 0;
@@ -176,7 +173,7 @@ public sealed class ProcessClassifier
         && f.Signer is not null
         && f.Signer.Contains(vendor, StringComparison.OrdinalIgnoreCase);
 
-    /// <summary>Utilisé uniquement pour PROTÉGER (jamais pour autoriser un arrêt).</summary>
+    // Utilisé uniquement pour PROTÉGER (jamais pour autoriser un arrêt).
     private static bool SignedOrPublishedBy(ProcessFacts f, string vendor) =>
         SignedBy(f, vendor) || (f.Publisher?.Contains(vendor, StringComparison.OrdinalIgnoreCase) ?? false);
 

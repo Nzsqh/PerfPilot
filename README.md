@@ -5,45 +5,30 @@
 <h1 align="center">PerfPilot</h1>
 
 <p align="center">
-  Optimiseur de performances <b>open source, honnête et sûr</b> pour PC gamers sous Windows 10 et 11.<br/>
-  <i>Open-source, honest and safe performance optimizer for Windows 10/11 gaming PCs. — <a href="#english">English below</a></i>
+  Outil open source pour garder un PC gamer Windows 10/11 propre et réactif, sans tweaks douteux.<br/>
+  <a href="#english">English below</a>
 </p>
 
 <p align="center">
   <a href="../../actions/workflows/ci.yml"><img src="../../actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <img src="https://img.shields.io/badge/.NET-10%20LTS-512BD4" alt=".NET 10" />
-  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4" alt="Windows 10 | 11" />
-  <img src="https://img.shields.io/badge/licence-MIT-green" alt="MIT" />
 </p>
 
----
+## Pourquoi
 
-## Pourquoi PerfPilot ?
+La plupart des « boosters » promettent des FPS en plus, coupent des protections de Windows ou appliquent des clés de registre dont personne ne connaît l'effet. PerfPilot essaie de faire l'inverse : il montre des mesures avant/après plutôt que des gains supposés, ne touche jamais à Defender, au pare-feu ni à Windows Update, sauvegarde tout ce qu'il modifie pour pouvoir l'annuler, et ne se connecte pas à Internet.
 
-La plupart des « boosters » promettent des gains de FPS imaginaires, désactivent des protections de Windows
-ou appliquent des réglages de registre douteux. PerfPilot fait l'inverse :
+## Ce qu'il fait
 
-- **Aucune promesse inventée** : l'application affiche des **mesures** (avant/après), jamais des gains de FPS supposés.
-- **Sécurité d'abord** : Windows Defender, le pare-feu, Windows Update et les protections système ne sont **jamais** désactivés.
-- **Tout est réversible** : chaque modification est sauvegardée, historisée et annulable ; point de restauration avant les changements sensibles.
-- **Zéro télémétrie** : aucune connexion Internet, aucune collecte de données.
-- **Léger** : les mesures sont suspendues quand la fenêtre est réduite ou que la page n'est pas affichée.
+- Tableau de bord CPU, GPU, RAM et disques en temps réel (compteurs de performances Windows).
+- « Optimiser mon PC » : analyse, propose seulement ce qui sert sur ta config, demande confirmation, puis affiche l'avant/après.
+- Nettoyage des fichiers temporaires, rapports d'erreurs, journaux, miniatures, corbeille, et en option des caches navigateurs et de shaders. Les fichiers ouverts sont ignorés.
+- Gestionnaire de processus avec éditeur, signature, consommation et catégorie. Windows, les pilotes, les antivirus, les launchers et les anti-triche sont protégés par défaut.
+- Détail de la RAM, avec vidage de la liste de veille seulement quand ça a un intérêt.
+- Mode Gaming (manuel ou automatique, profils par jeu) qui remet tout en place quand le jeu se ferme.
+- Programmes au démarrage avec le retard mesuré par Windows, via le même mécanisme que le Gestionnaire des tâches.
+- Diagnostic matériel et logiciel, et historique de toutes les actions avec annulation.
 
-## Fonctionnalités
-
-| Module | Ce qu'il fait |
-|---|---|
-| **Tableau de bord** | CPU, GPU, RAM et disques en temps réel avec graphiques (compteurs de performances Windows). |
-| **Optimiser mon PC** | Analyse complète, propose uniquement les actions utiles à *votre* configuration, résumé + confirmation, mesures avant/après. |
-| **Nettoyage** | `%TEMP%`, Temp Windows, rapports d'erreurs, journaux, miniatures, corbeille, caches navigateurs (sur demande) et caches de shaders (sur demande, avec avertissement). Espace récupérable affiché avant, espace réellement libéré après. Fichiers en cours d'utilisation ignorés. |
-| **Processus** | Gestionnaire avancé : éditeur, signature numérique, CPU/RAM/GPU/disque, utilité, impact, catégorie. Protection par défaut des composants critiques (Windows, pilotes NVIDIA/AMD/Intel/audio, antivirus, launchers, anti-triche). |
-| **Mémoire vive** | Totale, utilisée, disponible, en cache, en veille, modifiée, compressée. Vidage *facultatif* de la liste de veille, proposé seulement quand c'est pertinent, avec avantages/inconvénients expliqués. |
-| **Mode Gaming** | Activation en un clic ou automatique : détection des jeux, mode d'alimentation performances, notifications masquées, mise en pause des applications choisies, **restauration automatique** à la fermeture du jeu. Profils par jeu. |
-| **Démarrage** | Programmes lancés avec Windows, retard **mesuré par Windows**, activation/désactivation réversible (même mécanisme que le Gestionnaire des tâches). |
-| **Diagnostic** | CPU, GPU, RAM (quantité/fréquence), températures accessibles, santé des SSD/HDD, espace disque, version de Windows, pilotes graphiques, uptime, recommandations justifiées. |
-| **Historique** | Journal de toutes les actions + annulation des optimisations réversibles. |
-
-L'interface est en **français** et en **anglais** (changement à chaud), avec un thème sombre bleu/violet.
+Interface en français et en anglais, thème sombre.
 
 Détails : [docs/FEATURES.md](docs/FEATURES.md) · Architecture : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
@@ -69,7 +54,7 @@ Téléchargez la dernière version depuis la page [**Releases**](../../releases)
 Prérequis : Windows 10/11 et le **SDK .NET 10**.
 
 ```powershell
-git clone https://github.com/<votre-compte>/PerfPilot.git
+git clone https://github.com/Nzsqh/PerfPilot.git
 cd PerfPilot
 dotnet build PerfPilot.sln -c Release
 dotnet test PerfPilot.sln -c Release
@@ -97,8 +82,9 @@ Réglages, historique, sauvegardes d'annulation et profils de jeux sont stockés
 
 ## Contribuer
 
-Les contributions sont les bienvenues : voir [CONTRIBUTING.md](CONTRIBUTING.md) et [SECURITY.md](SECURITY.md).
-Pour ajouter une langue, copiez `src/PerfPilot.Core/Localization/en.json` (mêmes clés) et déclarez-le dans le `.csproj`.
+Les PR sont bienvenues tant qu'elles restent dans l'esprit du projet : une action doit avoir un effet mesurable, être réversible (`RegistryBackup` / `UndoService`) et sa logique doit être testée dans `tests/PerfPilot.Core.Tests`. Les textes visibles passent par les fichiers `tools/i18n_*.py` puis `python tools/gen_i18n.py`. Pour ajouter une langue, copiez `src/PerfPilot.Core/Localization/en.json` et déclarez-le dans le `.csproj`.
+
+Pour une faille de sécurité, utilisez plutôt le signalement privé de GitHub (onglet Security) qu'une issue publique.
 
 ## Licence
 
@@ -109,16 +95,8 @@ Pour ajouter une langue, copiez `src/PerfPilot.Core/Localization/en.json` (même
 <a id="english"></a>
 ## English
 
-PerfPilot is a free, open-source performance optimizer for Windows 10/11 gaming PCs, built with C# / .NET 10 and WPF (MVVM).
+PerfPilot is an open-source tool (C# / .NET 10, WPF) to keep a Windows 10/11 gaming PC clean and responsive without the usual snake-oil tweaks. It shows measured before/after numbers, never disables Defender, the firewall or Windows Update, backs up everything it changes so it can be undone, and doesn't go online.
 
-- **Real-time dashboard** (CPU, GPU, RAM, disks) with charts.
-- **One-click "Optimize my PC"**: full analysis, only relevant actions, summary + confirmation, measured before/after results.
-- **Cleanup** of temp files, error reports, logs, thumbnails, Recycle Bin, browser caches and shader caches (opt-in), skipping files in use.
-- **Smart process manager**: publisher, Authenticode signature, CPU/RAM/GPU/disk usage, purpose, impact and category. Critical components (Windows, GPU/audio drivers, antivirus, launchers, anti-cheat) are protected by default; a process is never judged by its name alone.
-- **Memory monitor** with optional standby list purge (only suggested when it is actually relevant).
-- **Gaming Mode** with per-game profiles and automatic restoration when the game exits.
-- **Startup manager** using Windows' own `StartupApproved` mechanism, with impact measured by Windows itself.
-- **Diagnostics** with evidence-based recommendations.
-- **Safety**: restore point before sensitive changes, undo for reversible actions, local action history, admin rights requested only when needed, no telemetry, fully offline.
+It has a live dashboard, a one-click "Optimize my PC" with confirmation, a cleaner, a process manager that protects drivers, antivirus, launchers and anti-cheats by default (and never judges a process by its name alone), a RAM view, a Gaming Mode with per-game profiles, a startup manager using Windows' own `StartupApproved` mechanism, a diagnostics page and an action history with undo.
 
-The UI is available in French and English (switchable at runtime). See the French sections above for installation and build instructions — commands are identical.
+The UI is available in French and English (switchable at runtime). Installation and build steps are in the French sections above; the commands are the same.

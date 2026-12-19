@@ -18,7 +18,6 @@ public sealed partial class UndoRowViewModel : ObservableObject
     public bool CanUndo => !Record.Undone;
 }
 
-/// <summary>Historique des actions et annulation des optimisations réversibles.</summary>
 public sealed partial class HistoryViewModel : ViewModelBase
 {
     public HistoryViewModel(AppServices services)

@@ -1,6 +1,6 @@
 namespace PerfPilot.Core.Tests;
 
-/// <summary>Dossier temporaire isolé, supprimé à la fin du test.</summary>
+// Dossier temporaire isolé, supprimé à la fin du test.
 internal sealed class TempFolder : IDisposable
 {
     public TempFolder()

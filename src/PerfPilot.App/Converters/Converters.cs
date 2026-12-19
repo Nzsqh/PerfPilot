@@ -57,7 +57,6 @@ public sealed class BytesConverter : IValueConverter
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
 }
 
-/// <summary>Couleur selon un pourcentage d'utilisation (vert → orange → rouge).</summary>
 public sealed class PercentToBrushConverter : IValueConverter
 {
     private static readonly Brush Low = new SolidColorBrush(Color.FromRgb(0x22, 0xC5, 0x5E));

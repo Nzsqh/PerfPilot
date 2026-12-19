@@ -12,36 +12,34 @@ public enum CleanupCategory
     Residual,
 }
 
-/// <summary>Une cible de nettoyage : un ensemble de dossiers et de règles de sélection.</summary>
 public sealed class CleanupTarget
 {
     public required string Id { get; init; }
     public required CleanupCategory Category { get; init; }
 
-    /// <summary>Clé de traduction du nom affiché.</summary>
     public required string NameKey { get; init; }
 
     public required string DescriptionKey { get; init; }
 
-    /// <summary>Avertissement affiché avant le nettoyage (ex. reconstruction des shaders).</summary>
+    // Avertissement affiché avant le nettoyage (ex. reconstruction des shaders).
     public string? WarningKey { get; init; }
 
     public bool RequiresAdmin { get; init; }
 
-    /// <summary>Cible non cochée par défaut : l'utilisateur doit la choisir explicitement.</summary>
+    // Cible non cochée par défaut : l'utilisateur doit la choisir explicitement.
     public bool OptIn { get; init; }
 
-    /// <summary>Âge minimal d'un fichier pour être supprimé (évite les fichiers en cours de création).</summary>
+    // Âge minimal d'un fichier pour être supprimé (évite les fichiers en cours de création).
     public TimeSpan MinAge { get; init; } = TimeSpan.Zero;
 
     public IReadOnlyList<string> Patterns { get; init; } = ["*"];
 
     public bool Recursive { get; init; } = true;
 
-    /// <summary>Supprimer les dossiers devenus vides (jamais le dossier racine lui-même).</summary>
+    // Supprimer les dossiers devenus vides (jamais le dossier racine lui-même).
     public bool DeleteEmptyDirectories { get; init; } = true;
 
-    /// <summary>Processus qui verrouillent ces fichiers : la cible est ignorée s'ils sont lancés.</summary>
+    // Processus qui verrouillent ces fichiers : la cible est ignorée s'ils sont lancés.
     public IReadOnlyList<string> BlockingProcesses { get; init; } = [];
 
     public required Func<IEnumerable<string>> RootsProvider { get; init; }

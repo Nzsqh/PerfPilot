@@ -3,10 +3,8 @@ using System.Text.Json;
 
 namespace PerfPilot.Core.Localization;
 
-/// <summary>
-/// Traductions chargées depuis des fichiers JSON intégrés (fr.json, en.json).
-/// Pour ajouter une langue : créer "xx.json" avec les mêmes clés et l'ajouter au .csproj.
-/// </summary>
+// Traductions chargées depuis des fichiers JSON intégrés (fr.json, en.json).
+// Pour ajouter une langue : créer "xx.json" avec les mêmes clés et l'ajouter au .csproj.
 public sealed class Localizer
 {
     public static readonly IReadOnlyList<string> SupportedLanguages = ["fr", "en"];

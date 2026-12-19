@@ -5,7 +5,7 @@ using PerfPilot.Core.Localization;
 
 namespace PerfPilot.App.Services;
 
-/// <summary>Pont entre le Localizer et le XAML : les textes se mettent à jour à chaud lors d'un changement de langue.</summary>
+// Pont entre le Localizer et le XAML : les textes se mettent à jour à chaud lors d'un changement de langue.
 public sealed class Loc : INotifyPropertyChanged
 {
     private Loc() => Localizer.Instance.LanguageChanged += (_, _) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs("Item[]"));
@@ -17,7 +17,7 @@ public sealed class Loc : INotifyPropertyChanged
     public string this[string key] => Localizer.Instance[key];
 }
 
-/// <summary>Extension de balisage : Text="{l:Tr nav.dashboard}".</summary>
+// Extension de balisage : Text="{l:Tr nav.dashboard}".
 [MarkupExtensionReturnType(typeof(object))]
 public sealed class TrExtension : MarkupExtension
 {
@@ -37,10 +37,8 @@ public sealed class TrExtension : MarkupExtension
     }
 }
 
-/// <summary>
-/// Traduit une clé fournie par liaison de données. La seconde liaison (vers Loc.Instance)
-/// ne sert qu'à rafraîchir le texte lors d'un changement de langue.
-/// </summary>
+// Traduit une clé fournie par liaison de données. La seconde liaison (vers Loc.Instance)
+// ne sert qu'à rafraîchir le texte lors d'un changement de langue.
 public sealed class TranslateConverter : IMultiValueConverter
 {
     public static TranslateConverter Instance { get; } = new();

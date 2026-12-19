@@ -2,14 +2,13 @@ using PerfPilot.Core.Common;
 
 namespace PerfPilot.Core.Safety;
 
-/// <summary>Sauvegarde d'un état modifié, permettant de l'annuler plus tard.</summary>
 public sealed class UndoRecord
 {
     public Guid Id { get; init; } = Guid.NewGuid();
     public DateTime CreatedAt { get; init; } = DateTime.Now;
     public required string Kind { get; init; }
 
-    /// <summary>Description lisible (déjà traduite au moment de l'action).</summary>
+    // Description lisible (déjà traduite au moment de l'action).
     public required string Description { get; init; }
 
     public Dictionary<string, string?> Data { get; init; } = [];
@@ -23,9 +22,7 @@ public interface IUndoHandler
     bool Undo(UndoRecord record);
 }
 
-/// <summary>
-/// Conserve la liste des modifications réversibles (fichier JSON local) et sait les annuler.
-/// </summary>
+// Conserve la liste des modifications réversibles (fichier JSON local) et sait les annuler.
 public sealed class UndoService
 {
     private readonly string _path;

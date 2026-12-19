@@ -13,10 +13,8 @@ public sealed record PerformanceSample(
     double DiskBytesPerSecond,
     IReadOnlyDictionary<int, double> GpuByProcess);
 
-/// <summary>
-/// Mesure en temps réel du CPU, du GPU, de la RAM et des disques via les compteurs Windows.
-/// Une seule requête PDH est réutilisée pour limiter la consommation de ressources.
-/// </summary>
+// Mesure en temps réel du CPU, du GPU, de la RAM et des disques via les compteurs Windows.
+// Une seule requête PDH est réutilisée pour limiter la consommation de ressources.
 public sealed class SystemMonitor : IDisposable
 {
     private readonly PdhQuery _pdh = new();

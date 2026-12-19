@@ -22,11 +22,9 @@ public sealed record MemorySnapshot(
 
 public sealed record StandbyPurgeResult(bool Success, string MessageKey, long FreeBefore, long FreeAfter, long StandbyBefore, long StandbyAfter);
 
-/// <summary>
-/// Détail de la mémoire vive et vidage facultatif de la liste de veille (Standby List).
-/// La mémoire en cache n'est jamais vidée automatiquement : Windows la réutilise
-/// instantanément quand une application en a besoin.
-/// </summary>
+// Détail de la mémoire vive et vidage facultatif de la liste de veille (Standby List).
+// La mémoire en cache n'est jamais vidée automatiquement : Windows la réutilise
+// instantanément quand une application en a besoin.
 public sealed class MemoryService : IDisposable
 {
     private readonly PdhQuery _pdh = new();
@@ -76,10 +74,8 @@ public sealed class MemoryService : IDisposable
             commitLimit);
     }
 
-    /// <summary>
-    /// La mémoire compressée est détenue par le processus système "Memory Compression".
-    /// Sa taille de jeu de travail correspond à la valeur "compressée" du Gestionnaire des tâches.
-    /// </summary>
+    // La mémoire compressée est détenue par le processus système "Memory Compression".
+    // Sa taille de jeu de travail correspond à la valeur "compressée" du Gestionnaire des tâches.
     private static long GetCompressedBytes()
     {
         try
@@ -103,11 +99,9 @@ public sealed class MemoryService : IDisposable
         }
     }
 
-    /// <summary>
-    /// Indique s'il est pertinent de proposer le vidage de la liste de veille :
-    /// uniquement quand la mémoire réellement libre est très basse alors que la
-    /// liste de veille est volumineuse. Dans tous les autres cas, Windows gère mieux seul.
-    /// </summary>
+    // Indique s'il est pertinent de proposer le vidage de la liste de veille :
+    // uniquement quand la mémoire réellement libre est très basse alors que la
+    // liste de veille est volumineuse. Dans tous les autres cas, Windows gère mieux seul.
     public static bool IsStandbyPurgeRelevant(MemorySnapshot s)
     {
         if (s.TotalBytes <= 0)
@@ -120,7 +114,7 @@ public sealed class MemoryService : IDisposable
         return freeRatio < 0.03 && standbyRatio > 0.25;
     }
 
-    /// <summary>Vide la liste de veille (nécessite les droits administrateur). Mesure avant/après.</summary>
+    // Vide la liste de veille (nécessite les droits administrateur). Mesure avant/après.
     public StandbyPurgeResult PurgeStandbyList()
     {
         var before = GetSnapshot();

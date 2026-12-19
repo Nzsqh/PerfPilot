@@ -12,10 +12,8 @@ public enum ProcessActionResult
     Failed,
 }
 
-/// <summary>
-/// Actions sur les processus. Chaque action revérifie l'évaluation de sécurité :
-/// un processus protégé ne peut jamais être arrêté ni suspendu, même si l'interface le demande.
-/// </summary>
+// Actions sur les processus. Chaque action revérifie l'évaluation de sécurité :
+// un processus protégé ne peut jamais être arrêté ni suspendu, même si l'interface le demande.
 public sealed class ProcessController
 {
     public static DateTime? GetCreationTime(int pid)
@@ -29,7 +27,7 @@ public sealed class ProcessController
         return DateTime.FromFileTime(creation);
     }
 
-    /// <summary>Arrête un processus après vérification (catégorie + PID non réutilisé).</summary>
+    // Arrête un processus après vérification (catégorie + PID non réutilisé).
     public ProcessActionResult Terminate(ProcessEntry entry, bool graceful = true)
     {
         if (!entry.Assessment.CanTerminate)
@@ -70,7 +68,7 @@ public sealed class ProcessController
         }
     }
 
-    /// <summary>Demande la fermeture normale (comme un clic sur la croix). Ne force jamais.</summary>
+    // Demande la fermeture normale (comme un clic sur la croix). Ne force jamais.
     public static ProcessActionResult CloseGracefully(int pid)
     {
         try

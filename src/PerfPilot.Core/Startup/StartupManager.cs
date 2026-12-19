@@ -7,11 +7,9 @@ using PerfPilot.Core.Safety;
 
 namespace PerfPilot.Core.Startup;
 
-/// <summary>
-/// Liste et active/désactive les programmes lancés au démarrage, avec le même mécanisme
-/// que le Gestionnaire des tâches (clés "StartupApproved") : rien n'est supprimé,
-/// chaque modification est sauvegardée et annulable.
-/// </summary>
+// Liste et active/désactive les programmes lancés au démarrage, avec le même mécanisme
+// que le Gestionnaire des tâches (clés "StartupApproved") : rien n'est supprimé,
+// chaque modification est sauvegardée et annulable.
 public sealed class StartupManager
 {
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
@@ -57,7 +55,7 @@ public sealed class StartupManager
             .ToList();
     }
 
-    /// <summary>Active ou désactive une entrée. Retourne false si les droits manquent.</summary>
+    // Active ou désactive une entrée. Retourne false si les droits manquent.
     public bool SetEnabled(StartupEntry entry, bool enabled, string description)
     {
         if (entry.RequiresAdmin && !AdminHelper.IsElevated)
@@ -217,11 +215,9 @@ public sealed class StartupManager
         }
     }
 
-    /// <summary>
-    /// Lit les retards mesurés par Windows lui-même (événement 101 du journal
-    /// Microsoft-Windows-Diagnostics-Performance/Operational). Nécessite souvent les droits
-    /// administrateur ; sans eux, l'impact est indiqué comme "non mesuré".
-    /// </summary>
+    // Lit les retards mesurés par Windows lui-même (événement 101 du journal
+    // Microsoft-Windows-Diagnostics-Performance/Operational). Nécessite souvent les droits
+    // administrateur ; sans eux, l'impact est indiqué comme "non mesuré".
     private static Dictionary<string, TimeSpan> ReadMeasuredDelays()
     {
         var result = new Dictionary<string, TimeSpan>(StringComparer.OrdinalIgnoreCase);

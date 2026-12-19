@@ -3,10 +3,10 @@ using Microsoft.Win32.SafeHandles;
 
 namespace PerfPilot.Core.Native;
 
-/// <summary>Déclarations P/Invoke des API Windows natives utilisées par l'application.</summary>
+// Déclarations P/Invoke des API Windows natives utilisées par l'application.
 internal static class NativeMethods
 {
-    // ---------------------------------------------------------------- kernel32 : mémoire
+    // kernel32 : mémoire
 
     [StructLayout(LayoutKind.Sequential)]
     internal struct MEMORYSTATUSEX
@@ -49,7 +49,7 @@ internal static class NativeMethods
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static extern bool GetPerformanceInfo(out PERFORMANCE_INFORMATION pPerformanceInformation, uint cb);
 
-    // ---------------------------------------------------------------- kernel32 : processus
+    // kernel32 : processus
 
     internal const uint PROCESS_QUERY_LIMITED_INFORMATION = 0x1000;
     internal const uint PROCESS_SUSPEND_RESUME = 0x0800;
@@ -109,7 +109,7 @@ internal static class NativeMethods
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static extern bool GetSystemTimes(out long idle, out long kernel, out long user);
 
-    // ---------------------------------------------------------------- ntdll
+    // ntdll
 
     [StructLayout(LayoutKind.Sequential)]
     internal struct PROCESS_BASIC_INFORMATION
@@ -137,7 +137,7 @@ internal static class NativeMethods
     [DllImport("ntdll.dll")]
     internal static extern int NtSetSystemInformation(int systemInformationClass, ref int systemInformation, int systemInformationLength);
 
-    // ---------------------------------------------------------------- advapi32 : privilèges
+    // advapi32 : privilèges
 
     internal const uint TOKEN_ADJUST_PRIVILEGES = 0x0020;
     internal const uint TOKEN_QUERY = 0x0008;
@@ -173,7 +173,7 @@ internal static class NativeMethods
     [DllImport("kernel32.dll")]
     internal static extern IntPtr GetCurrentProcess();
 
-    // ---------------------------------------------------------------- shell32 : corbeille
+    // shell32 : corbeille
 
     [StructLayout(LayoutKind.Sequential)]
     internal struct SHQUERYRBINFO
@@ -193,7 +193,7 @@ internal static class NativeMethods
     [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
     internal static extern int SHEmptyRecycleBin(IntPtr hwnd, string? pszRootPath, uint dwFlags);
 
-    // ---------------------------------------------------------------- powrprof : modes d'alimentation
+    // powrprof : modes d'alimentation
 
     internal const uint ACCESS_SCHEME = 16;
 
@@ -227,7 +227,7 @@ internal static class NativeMethods
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static extern bool GetSystemPowerStatus(out SYSTEM_POWER_STATUS status);
 
-    // ---------------------------------------------------------------- user32
+    // user32
 
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     internal static extern IntPtr SendMessageTimeout(IntPtr hWnd, uint msg, IntPtr wParam, string lParam, uint flags, uint timeout, out IntPtr result);

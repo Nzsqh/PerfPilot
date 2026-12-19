@@ -8,22 +8,22 @@ public enum PowerPlanChoice
     BestPerformance,
 }
 
-/// <summary>Profil de Mode Gaming. Le profil "par défaut" s'applique aux jeux sans profil dédié.</summary>
+// Profil de Mode Gaming. Le profil "par défaut" s'applique aux jeux sans profil dédié.
 public sealed class GameProfile
 {
     public Guid Id { get; set; } = Guid.NewGuid();
     public string Name { get; set; } = "Profil";
 
-    /// <summary>Nom de l'exécutable du jeu (ex. "cs2.exe"). Vide pour le profil par défaut.</summary>
+    // Nom de l'exécutable du jeu (ex. "cs2.exe"). Vide pour le profil par défaut.
     public string Executable { get; set; } = string.Empty;
 
     public PowerPlanChoice PowerPlan { get; set; } = PowerPlanChoice.BestPerformance;
     public bool DisableNotifications { get; set; } = true;
 
-    /// <summary>Applications à mettre en pause pendant la partie (noms d'exécutables choisis par l'utilisateur).</summary>
+    // Applications à mettre en pause pendant la partie (noms d'exécutables choisis par l'utilisateur).
     public List<string> SuspendProcesses { get; set; } = [];
 
-    /// <summary>Applications à fermer proprement au lancement du mode (noms choisis par l'utilisateur).</summary>
+    // Applications à fermer proprement au lancement du mode (noms choisis par l'utilisateur).
     public List<string> CloseProcesses { get; set; } = [];
 
     public bool IsDefault => string.IsNullOrWhiteSpace(Executable);

@@ -3,10 +3,8 @@ using System.Windows.Media;
 
 namespace PerfPilot.App.Controls;
 
-/// <summary>
-/// Graphique de performances léger (aire + courbe), dessiné directement via OnRender :
-/// aucune bibliothèque externe et un coût de rendu minimal.
-/// </summary>
+// Graphique de performances léger (aire + courbe), dessiné directement via OnRender :
+// aucune bibliothèque externe et un coût de rendu minimal.
 public sealed class SparklineChart : FrameworkElement
 {
     public static readonly DependencyProperty ValuesProperty = DependencyProperty.Register(
@@ -39,7 +37,7 @@ public sealed class SparklineChart : FrameworkElement
         set => SetValue(StrokeProperty, value);
     }
 
-    /// <summary>Valeur maximale de l'axe vertical. 0 = échelle automatique.</summary>
+    // Valeur maximale de l'axe vertical. 0 = échelle automatique.
     public double Maximum
     {
         get => (double)GetValue(MaximumProperty);

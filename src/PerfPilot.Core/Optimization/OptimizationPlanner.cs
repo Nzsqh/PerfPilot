@@ -11,7 +11,7 @@ namespace PerfPilot.Core.Optimization;
 
 public sealed record ActionOutcome(bool Success, string Message, long FreedBytes = 0);
 
-/// <summary>Action proposée par l'analyse « Optimiser mon PC ».</summary>
+// Action proposée par l'analyse « Optimiser mon PC ».
 public sealed class OptimizationAction
 {
     public required string Id { get; init; }
@@ -31,11 +31,9 @@ public sealed record OptimizationPlan(IReadOnlyList<OptimizationAction> Actions,
 
 public sealed record OptimizationReport(Measurements Before, Measurements After, IReadOnlyList<(OptimizationAction Action, ActionOutcome Outcome)> Results, RestorePointResult? RestorePoint);
 
-/// <summary>
-/// Analyse complète puis proposition d'actions adaptées au PC : seulement ce qui est
-/// mesurablement utile (fichiers réellement présents, réglages réellement défavorables).
-/// Rien n'est appliqué sans validation de l'utilisateur.
-/// </summary>
+// Analyse complète puis proposition d'actions adaptées au PC : seulement ce qui est
+// mesurablement utile (fichiers réellement présents, réglages réellement défavorables).
+// Rien n'est appliqué sans validation de l'utilisateur.
 public sealed class OptimizationPlanner
 {
     private readonly CleanupEngine _cleanup;

@@ -7,7 +7,6 @@ using PerfPilot.Core.Monitoring;
 
 namespace PerfPilot.App.ViewModels;
 
-/// <summary>Moniteur détaillé de la RAM et vidage facultatif de la liste de veille.</summary>
 public sealed partial class MemoryViewModel : ViewModelBase
 {
     private readonly DispatcherTimer _timer;

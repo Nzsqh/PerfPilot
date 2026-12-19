@@ -10,7 +10,7 @@ public enum RecommendationSeverity
     Critical,
 }
 
-/// <summary>Où l'utilisateur peut agir pour suivre la recommandation.</summary>
+// Où l'utilisateur peut agir pour suivre la recommandation.
 public enum RecommendationTarget
 {
     None,
@@ -21,10 +21,8 @@ public enum RecommendationTarget
     Manual,
 }
 
-/// <summary>
-/// Recommandation justifiée : la clé de détail est traduite avec les valeurs mesurées
-/// (arguments) pour que l'utilisateur voie pourquoi elle est proposée.
-/// </summary>
+// Recommandation justifiée : la clé de détail est traduite avec les valeurs mesurées
+// (arguments) pour que l'utilisateur voie pourquoi elle est proposée.
 public sealed record Recommendation(
     string Id,
     RecommendationSeverity Severity,
@@ -33,10 +31,8 @@ public sealed record Recommendation(
     IReadOnlyList<object> DetailArgs,
     RecommendationTarget Target);
 
-/// <summary>
-/// Détecte les problèmes de performances à partir de mesures réelles. Aucune recommandation
-/// « miracle » : seulement des constats vérifiables (espace disque, RAM, pilotes, etc.).
-/// </summary>
+// Détecte les problèmes de performances à partir de mesures réelles. Aucune recommandation
+// « miracle » : seulement des constats vérifiables (espace disque, RAM, pilotes, etc.).
 public static class RecommendationEngine
 {
     public static IReadOnlyList<Recommendation> Analyze(SystemInfo info, DateTime now)

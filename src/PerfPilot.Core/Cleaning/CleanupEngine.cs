@@ -3,14 +3,12 @@ using PerfPilot.Core.Common;
 
 namespace PerfPilot.Core.Cleaning;
 
-/// <summary>
-/// Analyse et supprime les fichiers des cibles de nettoyage.
-/// Règles de sécurité :
-/// - un fichier n'est supprimé que s'il est à l'intérieur de sa racine (PathGuard) ;
-/// - les liens symboliques et jonctions ne sont jamais suivis ;
-/// - un fichier verrouillé (en cours d'utilisation) est simplement ignoré ;
-/// - les fichiers trop récents sont conservés (âge minimal par cible).
-/// </summary>
+// Analyse et supprime les fichiers des cibles de nettoyage.
+// Règles de sécurité :
+// - un fichier n'est supprimé que s'il est à l'intérieur de sa racine (PathGuard) ;
+// - les liens symboliques et jonctions ne sont jamais suivis ;
+// - un fichier verrouillé (en cours d'utilisation) est simplement ignoré ;
+// - les fichiers trop récents sont conservés (âge minimal par cible).
 public sealed class CleanupEngine
 {
     private readonly Func<DateTime> _utcNow;
@@ -190,7 +188,7 @@ public sealed class CleanupEngine
         return result;
     }
 
-    /// <summary>Supprime les sous-dossiers vides (du plus profond au moins profond), jamais la racine.</summary>
+    // Supprime les sous-dossiers vides (du plus profond au moins profond), jamais la racine.
     internal static int DeleteEmptyDirectories(string root)
     {
         int count = 0;

@@ -11,7 +11,6 @@ using PerfPilot.Core.Startup;
 
 namespace PerfPilot.App.Services;
 
-/// <summary>Racine de composition : crée une seule fois chaque service de l'application.</summary>
 public sealed class AppServices : IDisposable
 {
     public AppServices()
@@ -66,7 +65,7 @@ public sealed class AppServices : IDisposable
     public OptimizationPlanner Planner { get; }
     public DialogService Dialogs { get; }
 
-    /// <summary>Verrou partagé : un seul échantillonnage de processus à la fois.</summary>
+    // Verrou partagé : un seul échantillonnage de processus à la fois.
     public SemaphoreSlim ProcessLock { get; } = new(1, 1);
 
     public string T(string key) => Localizer[key];

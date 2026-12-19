@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace PerfPilot.Core.Common;
 
-/// <summary>Formatage lisible des tailles en octets (Ko, Mo, Go...).</summary>
+// Formatage lisible des tailles en octets (Ko, Mo, Go...).
 public static class ByteSize
 {
     private static readonly string[] UnitsFr = ["o", "Ko", "Mo", "Go", "To"];

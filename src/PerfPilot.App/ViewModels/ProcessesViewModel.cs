@@ -35,7 +35,6 @@ public sealed partial class ProcessItemViewModel : ObservableObject
     [ObservableProperty] private int _impactRank;
 }
 
-/// <summary>Gestionnaire de processus intelligent avec classification et protections.</summary>
 public sealed partial class ProcessesViewModel : ViewModelBase
 {
     private readonly DispatcherTimer _timer;

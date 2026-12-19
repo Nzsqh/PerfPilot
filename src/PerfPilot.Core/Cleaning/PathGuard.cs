@@ -1,9 +1,7 @@
 namespace PerfPilot.Core.Cleaning;
 
-/// <summary>
-/// Garde-fou : un fichier n'est supprimé que s'il se trouve réellement à l'intérieur
-/// du dossier racine prévu, sans passer par un lien symbolique ou une jonction.
-/// </summary>
+// Garde-fou : un fichier n'est supprimé que s'il se trouve réellement à l'intérieur
+// du dossier racine prévu, sans passer par un lien symbolique ou une jonction.
 public static class PathGuard
 {
     private static readonly string[] ForbiddenRoots = BuildForbiddenRoots();
@@ -32,10 +30,8 @@ public static class PathGuard
                && fullCandidate.Length > prefix.Length;
     }
 
-    /// <summary>
-    /// Refuse comme racine de nettoyage un lecteur entier ou un dossier système majeur
-    /// (protection contre une erreur de configuration).
-    /// </summary>
+    // Refuse comme racine de nettoyage un lecteur entier ou un dossier système majeur
+    // (protection contre une erreur de configuration).
     public static bool IsAcceptableRoot(string root)
     {
         if (string.IsNullOrWhiteSpace(root))
@@ -62,7 +58,7 @@ public static class PathGuard
         return !ForbiddenRoots.Any(f => f.Equals(full, StringComparison.OrdinalIgnoreCase));
     }
 
-    /// <summary>Vrai si le chemin ou l'un de ses parents (jusqu'à la racine) est un point d'analyse (lien/jonction).</summary>
+    // Vrai si le chemin ou l'un de ses parents (jusqu'à la racine) est un point d'analyse (lien/jonction).
     public static bool HasReparsePointBetween(string root, string path)
     {
         try

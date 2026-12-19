@@ -1,6 +1,5 @@
 namespace PerfPilot.Core.Startup;
 
-/// <summary>Extraction du chemin d'exécutable d'une ligne de commande de démarrage.</summary>
 public static class StartupCommandParser
 {
     private static readonly string[] Extensions = [".exe", ".bat", ".cmd", ".com", ".lnk", ".vbs", ".ps1"];
@@ -36,10 +35,8 @@ public static class StartupCommandParser
         return space > 0 ? text[..space] : text;
     }
 
-    /// <summary>
-    /// Interprète une valeur binaire StartupApproved : le bit de poids faible du premier octet
-    /// indique "désactivé" (02/06 = activé, 03/07 = désactivé). Valeur absente = activé.
-    /// </summary>
+    // Interprète une valeur binaire StartupApproved : le bit de poids faible du premier octet
+    // indique "désactivé" (02/06 = activé, 03/07 = désactivé). Valeur absente = activé.
     public static bool IsEnabled(byte[]? approvedValue) =>
         approvedValue is null || approvedValue.Length == 0 || (approvedValue[0] & 0x1) == 0;
 

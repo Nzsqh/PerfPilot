@@ -3,7 +3,7 @@ using PerfPilot.Core.Native;
 
 namespace PerfPilot.Core.Cleaning;
 
-/// <summary>Taille et vidage de la corbeille (tous les lecteurs) via l'API Shell.</summary>
+// Taille et vidage de la corbeille (tous les lecteurs) via l'API Shell.
 public class RecycleBinService
 {
     public virtual (long Size, long Count) Query()

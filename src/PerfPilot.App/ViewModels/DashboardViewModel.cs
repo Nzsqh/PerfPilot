@@ -7,7 +7,6 @@ using PerfPilot.Core.Monitoring;
 
 namespace PerfPilot.App.ViewModels;
 
-/// <summary>Tableau de bord temps réel : CPU, GPU, RAM, disque + historiques.</summary>
 public sealed partial class DashboardViewModel : ViewModelBase
 {
     private const int HistoryLength = 60;

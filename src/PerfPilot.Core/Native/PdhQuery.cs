@@ -2,11 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace PerfPilot.Core.Native;
 
-/// <summary>
-/// Petite enveloppe autour de l'API PDH (compteurs de performances Windows).
-/// Les chemins sont ajoutés en anglais (PdhAddEnglishCounter) pour fonctionner
-/// quelle que soit la langue de Windows.
-/// </summary>
+// Petite enveloppe autour de l'API PDH (compteurs de performances Windows).
+// Les chemins sont ajoutés en anglais (PdhAddEnglishCounter) pour fonctionner
+// quelle que soit la langue de Windows.
 public sealed class PdhQuery : IDisposable
 {
     private const uint PDH_FMT_DOUBLE = 0x00000200;
@@ -28,7 +26,7 @@ public sealed class PdhQuery : IDisposable
 
     public bool IsValid => _query != IntPtr.Zero;
 
-    /// <summary>Ajoute un compteur. Retourne false si le compteur n'existe pas sur ce PC.</summary>
+    // Ajoute un compteur. Retourne false si le compteur n'existe pas sur ce PC.
     public bool TryAdd(string key, string englishPath)
     {
         if (!IsValid || _counters.ContainsKey(key))
@@ -55,7 +53,7 @@ public sealed class PdhQuery : IDisposable
         }
     }
 
-    /// <summary>Valeur d'un compteur simple (sans joker). Null si indisponible.</summary>
+    // Valeur d'un compteur simple (sans joker). Null si indisponible.
     public double? Get(string key)
     {
         if (!_counters.TryGetValue(key, out var counter))
@@ -71,7 +69,6 @@ public sealed class PdhQuery : IDisposable
         return value.CStatus is 0 or 1 ? value.doubleValue : null;
     }
 
-    /// <summary>Valeurs de toutes les instances d'un compteur avec joker (*).</summary>
     public IReadOnlyList<(string Instance, double Value)> GetArray(string key)
     {
         if (!_counters.TryGetValue(key, out var counter))

@@ -3,10 +3,8 @@ using System.Security.Principal;
 
 namespace PerfPilot.Core.Common;
 
-/// <summary>
-/// L'application démarre sans droits administrateur (asInvoker). Les droits ne sont demandés
-/// que lorsque l'utilisateur lance une fonction qui en a besoin.
-/// </summary>
+// L'application démarre sans droits administrateur (asInvoker). Les droits ne sont demandés
+// que lorsque l'utilisateur lance une fonction qui en a besoin.
 public static class AdminHelper
 {
     private static bool? _isElevated;
@@ -25,7 +23,7 @@ public static class AdminHelper
         }
     }
 
-    /// <summary>Relance l'application avec élévation (fenêtre UAC). Retourne false si l'utilisateur refuse.</summary>
+    // Relance l'application avec élévation (fenêtre UAC). Retourne false si l'utilisateur refuse.
     public static bool TryRestartElevated(string? arguments = null)
     {
         var exe = Environment.ProcessPath;
